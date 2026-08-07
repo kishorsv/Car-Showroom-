@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { UserProfile, SavedBuild, Booking, Order } from "../../types";
+import { DriverJourneySection } from "./DriverJourneySection";
 
 interface UserProfileViewProps {
   user: UserProfile;
@@ -12,7 +13,9 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   onUpdateProfile,
   onLaunchBuild,
 }) => {
-  const [activeTab, setActiveTab] = useState<"card" | "garage" | "orders" | "alerts" | "license" | "security">("card");
+  const [activeTab, setActiveTab] = useState<
+    "journey" | "card" | "garage" | "orders" | "alerts" | "license" | "security"
+  >("journey");
   const [isUploadingLicense, setIsUploadingLicense] = useState<boolean>(false);
 
   const handleLicenseUploadSimulation = () => {
@@ -51,6 +54,11 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
         <div className="flex items-center space-x-4 bg-black/30 p-4 rounded-2xl border border-white/10 text-center font-mono">
           <div>
+            <span className="block text-[9px] text-white/40 uppercase">Driver Level</span>
+            <span className="text-lg font-bold text-emerald-400">LVL 4</span>
+          </div>
+          <div className="w-px h-8 bg-white/10" />
+          <div>
             <span className="block text-[9px] text-white/40 uppercase">Aurex Credits</span>
             <span className="text-lg font-bold text-amber-300">${user.creditsBalance.toLocaleString()}</span>
           </div>
@@ -65,6 +73,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
       {/* Profile Sub Nav */}
       <div className="flex space-x-2 overflow-x-auto pb-2 scrollbar-none bg-white/5 backdrop-blur-2xl border border-white/10 p-2 rounded-2xl">
         {[
+          { id: "journey", label: "🏎️ Driver Journey & Badges" },
           { id: "card", label: "Digital Membership Card" },
           { id: "garage", label: `Saved Garage (${user.savedBuilds.length})` },
           { id: "orders", label: `Orders & Bookings (${user.orderHistory.length})` },
@@ -83,6 +92,11 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
           </button>
         ))}
       </div>
+
+      {/* TAB 0: DRIVER JOURNEY ACHIEVEMENTS */}
+      {activeTab === "journey" && (
+        <DriverJourneySection user={user} onUpdateProfile={onUpdateProfile} />
+      )}
 
       {/* TAB 1: DIGITAL MEMBERSHIP CARD */}
       {activeTab === "card" && (
