@@ -5,6 +5,7 @@ import { ShowroomHero } from "./ShowroomHero";
 import { ScrollParallaxShowcase } from "./ScrollParallaxShowcase";
 import { EngineSoundSimulator } from "./EngineSoundSimulator";
 import { MagneticCard } from "../ui/MagneticCard";
+import { VR3DViewer } from "../3d/VR3DViewer";
 
 interface ShowroomZonesProps {
   vehicles: VehicleModel[];
@@ -76,6 +77,10 @@ export const ShowroomZones: React.FC<ShowroomZonesProps> = ({ vehicles, onSelect
   const [activeZone, setActiveZone] = useState<Zone>(ZONES[0]);
   const [isAudioTourPlaying, setIsAudioTourPlaying] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<"parallax" | "zones">("parallax");
+
+  // VR Mode State
+  const [vrVehicle, setVrVehicle] = useState<VehicleModel | null>(null);
+  const [isVRActive, setIsVRActive] = useState<boolean>(false);
 
   const featuredCar = vehicles.find((v) => v.id === activeZone.featuredVehicleId) || vehicles[0];
 
@@ -166,7 +171,21 @@ export const ShowroomZones: React.FC<ShowroomZonesProps> = ({ vehicles, onSelect
                   <p className="text-xs text-white/70 leading-relaxed">{activeZone.description}</p>
                 </div>
 
-                <div className="flex items-center space-x-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* VR Mode Stage Launcher */}
+                  {featuredCar && (
+                    <button
+                      onClick={() => {
+                        setVrVehicle(featuredCar);
+                        setIsVRActive(true);
+                      }}
+                      className="px-4 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-purple-600/30 transition-all border border-purple-400/40 flex items-center space-x-2"
+                    >
+                      <span>🥽</span>
+                      <span>Launch VR 3D Mode</span>
+                    </button>
+                  )}
+
                   {/* Audio Tour Button */}
                   <button
                     onClick={() => setIsAudioTourPlaying(!isAudioTourPlaying)}
@@ -258,26 +277,48 @@ export const ShowroomZones: React.FC<ShowroomZonesProps> = ({ vehicles, onSelect
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
+              <div className="grid grid-cols-3 gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
                 <button
                   onClick={() => onSelectVehicle(v)}
-                  className="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] uppercase tracking-wider transition shadow-md shadow-blue-600/20"
+                  className="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-[10px] uppercase tracking-wider transition shadow-md shadow-blue-600/20"
                 >
                   3D Studio
                 </button>
                 <button
                   onClick={() => {
+                    setVrVehicle(v);
+                    setIsVRActive(true);
+                  }}
+                  className="w-full py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-[10px] uppercase tracking-wider transition shadow-md shadow-purple-600/20 flex items-center justify-center space-x-1"
+                >
+                  <span>🥽</span>
+                  <span>VR Mode</span>
+                </button>
+                <button
+                  onClick={() => {
                     if (onSelectDetailVehicle) onSelectDetailVehicle(v);
                   }}
-                  className="w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 text-blue-300 font-bold text-[11px] uppercase tracking-wider border border-blue-400/30 transition backdrop-blur-md"
+                  className="w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 text-blue-300 font-bold text-[10px] uppercase tracking-wider border border-blue-400/30 transition backdrop-blur-md"
                 >
-                  Vehicle Page
+                  Details
                 </button>
               </div>
             </MagneticCard>
           ))}
         </div>
       </div>
+
+      {/* VR 3D Immersive Viewer Modal */}
+      {vrVehicle && (
+        <VR3DViewer
+          vehicle={vrVehicle}
+          isOpen={isVRActive}
+          onClose={() => {
+            setIsVRActive(false);
+            setVrVehicle(null);
+          }}
+        />
+      )}
     </div>
   );
 };
