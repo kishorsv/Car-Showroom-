@@ -16,6 +16,7 @@ import { AdminDashboard } from "./components/admin/AdminDashboard";
 import { AudioEngine } from "./components/audio/AudioEngine";
 import { TabTransitionOverlay } from "./components/ui/TabTransitionOverlay";
 import { BMWGenuineAccessoriesStore } from "./components/accessories/BMWGenuineAccessoriesStore";
+import { BMWLifestyleStore } from "./components/lifestyle/BMWLifestyleStore";
 import { BMWFinanceCalculator } from "./components/finance/BMWFinanceCalculator";
 import { BMWDealerLocatorView } from "./components/dealer/BMWDealerLocatorView";
 import { BMWVehicleDetailPage } from "./components/car-detail/BMWVehicleDetailPage";
@@ -24,7 +25,7 @@ import { VehicleRadarComparisonModal } from "./components/catalogue/VehicleRadar
 export function App() {
   // Navigation State
   const [activeTab, setActiveTab] = useState<
-    "showroom" | "catalogue" | "car-detail" | "configurator" | "accessories" | "finance" | "dealer-locator" | "recommendation" | "community" | "profile" | "admin"
+    "showroom" | "catalogue" | "car-detail" | "configurator" | "accessories" | "lifestyle" | "finance" | "dealer-locator" | "recommendation" | "community" | "profile" | "admin"
   >("showroom");
 
   // Selected vehicle for configurator or booking or detail view
@@ -142,6 +143,7 @@ export function App() {
               { id: "catalogue", label: "BMW Models" },
               { id: "configurator", label: "3D Studio" },
               { id: "accessories", label: "Accessories" },
+              { id: "lifestyle", label: "BMW Lifestyle" },
               { id: "finance", label: "Finance & EMI" },
               { id: "dealer-locator", label: "Test Drive & Dealers" },
               { id: "recommendation", label: "AI Advisor" },
@@ -239,6 +241,14 @@ export function App() {
             )}
 
             {activeTab === "accessories" && <BMWGenuineAccessoriesStore />}
+
+            {activeTab === "lifestyle" && (
+              <BMWLifestyleStore
+                userProfile={userProfile}
+                onUpdateProfile={handleUpdateProfile}
+                onAddOrder={handleAddOrder}
+              />
+            )}
 
             {activeTab === "finance" && <BMWFinanceCalculator />}
 
