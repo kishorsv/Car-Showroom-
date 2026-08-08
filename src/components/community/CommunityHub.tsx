@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { CommunityPost } from "../../types";
+import { FutureRoadmap } from "./FutureRoadmap";
 
 export const CommunityHub: React.FC = () => {
+  const [hubTab, setHubTab] = useState<"discussions" | "roadmap">("discussions");
   const [activeClub, setActiveClub] = useState<string>("All");
 
   const [posts, setPosts] = useState<CommunityPost[]>([
@@ -66,27 +68,55 @@ export const CommunityHub: React.FC = () => {
 
   return (
     <div className="space-y-8 animate-fade-in">
-      {/* Community Clubs Header */}
-      <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <h2 className="text-2xl font-black text-white uppercase tracking-wider">Aurex Owners Community</h2>
-          <p className="text-xs text-white/60 mt-1">Connect with hypercar collectors, track drivers, and luxury EV enthusiasts worldwide.</p>
-        </div>
-
-        <div className="flex space-x-2 bg-black/30 p-1.5 rounded-2xl border border-white/10 text-xs overflow-x-auto">
-          {["All", "Apex Track Club", "EV Pioneers", "V12 Heritage"].map((c) => (
-            <button
-              key={c}
-              onClick={() => setActiveClub(c)}
-              className={`px-4 py-2 rounded-xl font-bold transition whitespace-nowrap ${
-                activeClub === c ? "bg-cyan-500 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20" : "text-white/60 hover:text-white"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+      {/* Top Hub View Selector */}
+      <div className="flex space-x-2 bg-black/40 backdrop-blur-2xl border border-white/10 p-2 rounded-3xl font-mono text-xs">
+        <button
+          onClick={() => setHubTab("discussions")}
+          className={`flex-1 py-3 px-6 rounded-2xl font-bold transition flex items-center justify-center space-x-2 ${
+            hubTab === "discussions"
+              ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black shadow-lg shadow-blue-600/30"
+              : "text-white/60 hover:text-white hover:bg-white/5"
+          }`}
+        >
+          <span>💬 Community Stories & Rallies</span>
+        </button>
+        <button
+          onClick={() => setHubTab("roadmap")}
+          className={`flex-1 py-3 px-6 rounded-2xl font-bold transition flex items-center justify-center space-x-2 ${
+            hubTab === "roadmap"
+              ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black shadow-lg shadow-cyan-500/30"
+              : "text-white/60 hover:text-white hover:bg-white/5"
+          }`}
+        >
+          <span>🔮 Future Roadmap & Feature Voting</span>
+        </button>
       </div>
+
+      {hubTab === "roadmap" ? (
+        <FutureRoadmap />
+      ) : (
+        <>
+          {/* Community Clubs Header */}
+          <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <h2 className="text-2xl font-black text-white uppercase tracking-wider">Aurex Owners Community</h2>
+              <p className="text-xs text-white/60 mt-1">Connect with hypercar collectors, track drivers, and luxury EV enthusiasts worldwide.</p>
+            </div>
+
+            <div className="flex space-x-2 bg-black/30 p-1.5 rounded-2xl border border-white/10 text-xs overflow-x-auto">
+              {["All", "Apex Track Club", "EV Pioneers", "V12 Heritage"].map((c) => (
+                <button
+                  key={c}
+                  onClick={() => setActiveClub(c)}
+                  className={`px-4 py-2 rounded-xl font-bold transition whitespace-nowrap ${
+                    activeClub === c ? "bg-cyan-500 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20" : "text-white/60 hover:text-white"
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Post Stream */}
@@ -168,6 +198,8 @@ export const CommunityHub: React.FC = () => {
           </div>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 };
