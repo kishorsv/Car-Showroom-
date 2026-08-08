@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { UserProfile, SavedBuild, Booking, Order } from "../../types";
 import { DriverJourneySection } from "./DriverJourneySection";
+import { OrderTrackingTimeline } from "./OrderTrackingTimeline";
 
 interface UserProfileViewProps {
   user: UserProfile;
@@ -166,39 +167,29 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
       {/* TAB 3: ORDERS & BOOKINGS */}
       {activeTab === "orders" && (
         <div className="space-y-6">
-          <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 space-y-4">
-            <h3 className="text-base font-bold text-white">Active Vehicle Orders</h3>
-            {user.orderHistory.map((order) => (
-              <div key={order.id} className="bg-black/30 p-4 rounded-2xl border border-white/10 flex justify-between items-center text-xs">
-                <div>
-                  <span className="text-cyan-400 font-mono font-bold">{order.id}</span>
-                  <h4 className="font-bold text-white text-sm">{order.vehicleName}</h4>
-                  <p className="text-white/60 text-[11px]">{order.configSummary}</p>
-                </div>
-                <div className="text-right font-mono">
-                  <span className="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-bold text-[10px] uppercase">
-                    {order.status}
-                  </span>
-                  <p className="text-white/60 text-[11px] mt-1">Est. Delivery: {order.estimatedDeliveryDate}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <OrderTrackingTimeline
+            orders={user.orderHistory}
+            onUpdateOrder={(updatedOrders) => onUpdateProfile({ orderHistory: updatedOrders })}
+          />
 
           <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 space-y-4">
             <h3 className="text-base font-bold text-white">Confirmed Test Drive Bookings</h3>
-            {user.bookings.map((booking) => (
-              <div key={booking.id} className="bg-black/30 p-4 rounded-2xl border border-white/10 flex justify-between items-center text-xs">
-                <div>
-                  <span className="text-cyan-400 font-mono font-bold">{booking.id}</span>
-                  <h4 className="font-bold text-white text-sm">{booking.vehicleName}</h4>
-                  <p className="text-white/60 text-[11px]">{booking.dealerLocation} • {booking.date} @ {booking.timeSlot}</p>
+            {user.bookings.length === 0 ? (
+              <p className="text-xs text-white/50 font-mono">No active test drive bookings.</p>
+            ) : (
+              user.bookings.map((booking) => (
+                <div key={booking.id} className="bg-black/30 p-4 rounded-2xl border border-white/10 flex justify-between items-center text-xs font-mono">
+                  <div>
+                    <span className="text-cyan-400 font-bold">{booking.id}</span>
+                    <h4 className="font-bold text-white text-sm font-sans">{booking.vehicleName}</h4>
+                    <p className="text-white/60 text-[11px]">{booking.dealerLocation} • {booking.date} @ {booking.timeSlot}</p>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-bold text-[10px] uppercase">
+                    {booking.status}
+                  </span>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-bold text-[10px] uppercase">
-                  {booking.status}
-                </span>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       )}

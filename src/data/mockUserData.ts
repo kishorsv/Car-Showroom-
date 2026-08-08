@@ -74,6 +74,18 @@ export const INITIAL_USER_PROFILE: UserProfile = {
       estimatedDeliveryDate: "2026-09-15",
       invoiceUrl: "#",
     },
+    {
+      id: "ORD-88204",
+      vehicleName: "BMW M5 Competition Sedan",
+      configSummary: "Frozen Deep Grey Matte, 21\" M Forged Double-Spoke, Bowers & Wilkins",
+      totalPrice: 122500,
+      depositPaid: 25000,
+      orderDate: "2026-08-01",
+      status: "In Transit",
+      trackingNumber: "BMW-TRANS-88204",
+      estimatedDeliveryDate: "2026-08-28",
+      invoiceUrl: "#",
+    },
   ],
   bookings: [
     {
