@@ -21,6 +21,7 @@ import { BMWFinanceCalculator } from "./components/finance/BMWFinanceCalculator"
 import { BMWDealerLocatorView } from "./components/dealer/BMWDealerLocatorView";
 import { BMWVehicleDetailPage } from "./components/car-detail/BMWVehicleDetailPage";
 import { VehicleRadarComparisonModal } from "./components/catalogue/VehicleRadarComparisonModal";
+import { AurexMotorsLogo } from "./components/brand/AurexMotorsLogo";
 
 export function App() {
   // Navigation State
@@ -103,37 +104,12 @@ export function App() {
       {/* Top Header Navbar */}
       <header className="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-xl border-b border-white/10 shadow-2xl">
         <div className="max-w-7xl mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
-          {/* BMW Logo & M-Stripe Brand */}
+          {/* Aurex Motors AI High-Resolution Brand Logo */}
           <button
             onClick={() => setActiveTab("showroom")}
-            className="flex items-center space-x-3 text-left focus:outline-none group"
+            className="flex items-center text-left focus:outline-none group hover:opacity-95 transition"
           >
-            {/* BMW Roundel Logo */}
-            <div className="relative w-11 h-11 rounded-full bg-slate-950 border-2 border-slate-300 p-0.5 shadow-lg shadow-blue-600/20 group-hover:scale-105 transition duration-300 flex items-center justify-center">
-              <div className="w-full h-full rounded-full overflow-hidden grid grid-cols-2 grid-rows-2 border border-black">
-                <div className="bg-white" />
-                <div className="bg-sky-500" />
-                <div className="bg-sky-500" />
-                <div className="bg-white" />
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-xl font-black tracking-[0.15em] text-white uppercase leading-none">
-                  BMW <span className="text-blue-500 font-light">SHOWROOM</span>
-                </span>
-                {/* M Performance Stripe Pill */}
-                <div className="flex h-3 w-5 rounded overflow-hidden">
-                  <div className="w-1/3 bg-sky-400" />
-                  <div className="w-1/3 bg-blue-700" />
-                  <div className="w-1/3 bg-red-600" />
-                </div>
-              </div>
-              <span className="text-[9px] font-mono font-bold text-blue-300/80 uppercase tracking-widest block mt-0.5">
-                BAYERISCHE MOTOREN WERKE
-              </span>
-            </div>
+            <AurexMotorsLogo size="md" showText={true} />
           </button>
 
           {/* Navigation Links */}
