@@ -261,7 +261,7 @@ export function App() {
               />
             )}
 
-            {activeTab === "community" && <CommunityHub />}
+            {activeTab === "community" && <CommunityHub userProfile={userProfile} />}
 
             {activeTab === "profile" && (
               <UserProfileView

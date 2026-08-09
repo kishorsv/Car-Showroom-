@@ -1,9 +1,14 @@
 import React, { useState } from "react";
-import { CommunityPost } from "../../types";
+import { CommunityPost, UserProfile } from "../../types";
 import { FutureRoadmap } from "./FutureRoadmap";
+import { SocialBuildShare } from "./SocialBuildShare";
 
-export const CommunityHub: React.FC = () => {
-  const [hubTab, setHubTab] = useState<"discussions" | "roadmap">("discussions");
+interface CommunityHubProps {
+  userProfile?: UserProfile;
+}
+
+export const CommunityHub: React.FC<CommunityHubProps> = ({ userProfile }) => {
+  const [hubTab, setHubTab] = useState<"discussions" | "roadmap" | "share">("discussions");
   const [activeClub, setActiveClub] = useState<string>("All");
 
   const [posts, setPosts] = useState<CommunityPost[]>([
@@ -44,9 +49,9 @@ export const CommunityHub: React.FC = () => {
 
     const post: CommunityPost = {
       id: `POST-${Math.floor(1000 + Math.random() * 9000)}`,
-      author: "Alexander Vance",
-      authorAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-      authorBadge: "Black Diamond Elite",
+      author: userProfile?.name || "Alexander Vance",
+      authorAvatar: userProfile?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      authorBadge: userProfile?.membershipLevel || "Black Diamond Elite",
       title: newPostTitle,
       content: newPostContent,
       likes: 1,
@@ -60,6 +65,29 @@ export const CommunityHub: React.FC = () => {
     setNewPostContent("");
   };
 
+  const handlePublishFromShareExporter = (shared: {
+    title: string;
+    content: string;
+    imageUrl?: string;
+  }) => {
+    const newPost: CommunityPost = {
+      id: `BUILD-POST-${Math.floor(1000 + Math.random() * 9000)}`,
+      author: userProfile?.name || "Alexander Vance",
+      authorAvatar: userProfile?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      authorBadge: "Bespoke Configurator Master",
+      title: shared.title,
+      content: shared.content,
+      imageUrl: shared.imageUrl,
+      likes: 1,
+      commentsCount: 0,
+      createdAt: "Just now",
+      clubCategory: "Apex Track Club"
+    };
+
+    setPosts([newPost, ...posts]);
+    setHubTab("discussions");
+  };
+
   const toggleLike = (id: string) => {
     setPosts(
       posts.map((p) => (p.id === id ? { ...p, likes: p.likes + 1 } : p))
@@ -69,10 +97,10 @@ export const CommunityHub: React.FC = () => {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Top Hub View Selector */}
-      <div className="flex space-x-2 bg-black/40 backdrop-blur-2xl border border-white/10 p-2 rounded-3xl font-mono text-xs">
+      <div className="flex flex-col sm:flex-row gap-2 bg-black/40 backdrop-blur-2xl border border-white/10 p-2 rounded-3xl font-mono text-xs">
         <button
           onClick={() => setHubTab("discussions")}
-          className={`flex-1 py-3 px-6 rounded-2xl font-bold transition flex items-center justify-center space-x-2 ${
+          className={`flex-1 py-3 px-5 rounded-2xl font-bold transition flex items-center justify-center space-x-2 ${
             hubTab === "discussions"
               ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black shadow-lg shadow-blue-600/30"
               : "text-white/60 hover:text-white hover:bg-white/5"
@@ -81,10 +109,20 @@ export const CommunityHub: React.FC = () => {
           <span>💬 Community Stories & Rallies</span>
         </button>
         <button
-          onClick={() => setHubTab("roadmap")}
-          className={`flex-1 py-3 px-6 rounded-2xl font-bold transition flex items-center justify-center space-x-2 ${
-            hubTab === "roadmap"
+          onClick={() => setHubTab("share")}
+          className={`flex-1 py-3 px-5 rounded-2xl font-bold transition flex items-center justify-center space-x-2 ${
+            hubTab === "share"
               ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black shadow-lg shadow-cyan-500/30"
+              : "text-white/60 hover:text-white hover:bg-white/5"
+          }`}
+        >
+          <span>📲 Export Custom Spec to Social</span>
+        </button>
+        <button
+          onClick={() => setHubTab("roadmap")}
+          className={`flex-1 py-3 px-5 rounded-2xl font-bold transition flex items-center justify-center space-x-2 ${
+            hubTab === "roadmap"
+              ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black shadow-lg shadow-emerald-500/30"
               : "text-white/60 hover:text-white hover:bg-white/5"
           }`}
         >
@@ -92,9 +130,16 @@ export const CommunityHub: React.FC = () => {
         </button>
       </div>
 
-      {hubTab === "roadmap" ? (
-        <FutureRoadmap />
-      ) : (
+      {hubTab === "roadmap" && <FutureRoadmap />}
+
+      {hubTab === "share" && (
+        <SocialBuildShare
+          userProfile={userProfile}
+          onPublishToCommunityFeed={handlePublishFromShareExporter}
+        />
+      )}
+
+      {hubTab === "discussions" && (
         <>
           {/* Community Clubs Header */}
           <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -103,18 +148,27 @@ export const CommunityHub: React.FC = () => {
               <p className="text-xs text-white/60 mt-1">Connect with hypercar collectors, track drivers, and luxury EV enthusiasts worldwide.</p>
             </div>
 
-            <div className="flex space-x-2 bg-black/30 p-1.5 rounded-2xl border border-white/10 text-xs overflow-x-auto">
-              {["All", "Apex Track Club", "EV Pioneers", "V12 Heritage"].map((c) => (
-                <button
-                  key={c}
-                  onClick={() => setActiveClub(c)}
-                  className={`px-4 py-2 rounded-xl font-bold transition whitespace-nowrap ${
-                    activeClub === c ? "bg-cyan-500 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20" : "text-white/60 hover:text-white"
-                  }`}
-                >
-                  {c}
-                </button>
-              ))}
+            <div className="flex items-center space-x-3">
+              <button
+                onClick={() => setHubTab("share")}
+                className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black font-mono text-xs uppercase shadow-md shadow-cyan-500/20 hover:from-cyan-400 transition shrink-0"
+              >
+                📲 Share Custom Build to X / LinkedIn
+              </button>
+
+              <div className="flex space-x-1.5 bg-black/30 p-1 rounded-2xl border border-white/10 text-xs overflow-x-auto">
+                {["All", "Apex Track Club", "EV Pioneers", "V12 Heritage"].map((c) => (
+                  <button
+                    key={c}
+                    onClick={() => setActiveClub(c)}
+                    className={`px-3 py-1.5 rounded-xl font-bold transition whitespace-nowrap ${
+                      activeClub === c ? "bg-cyan-500 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20" : "text-white/60 hover:text-white"
+                    }`}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
