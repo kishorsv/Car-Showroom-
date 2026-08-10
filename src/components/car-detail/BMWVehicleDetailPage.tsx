@@ -3,6 +3,7 @@ import { VehicleModel, UserProfile, BMWGenuineAccessory } from "../../types";
 import { GENUINE_BMW_ACCESSORIES } from "../../data/bmwVehicles";
 import { D3VehicleHeatmap } from "./D3VehicleHeatmap";
 import { PredictiveMaintenancePanel } from "./PredictiveMaintenancePanel";
+import { ModelEvolutionTimeline } from "./ModelEvolutionTimeline";
 import { VR3DViewer } from "../3d/VR3DViewer";
 
 interface BMWVehicleDetailPageProps {
@@ -33,9 +34,9 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
   // VR Mode Modal State
   const [isVRModalOpen, setIsVRModalOpen] = useState<boolean>(false);
 
-  // Active Detail Tab (Overview, Heatmap Benchmark, Predictive Maintenance, Specs, Features, Pricing/Finance, Offers, Reviews, Parts & Accessories)
+  // Active Detail Tab (Overview, Model Evolution, Heatmap Benchmark, Predictive Maintenance, Specs, Features, Pricing/Finance, Offers, Reviews, Parts & Accessories)
   const [activeTab, setActiveTab] = useState<
-    "overview" | "heatmap" | "maintenance" | "specs" | "features" | "pricing" | "offers" | "reviews" | "parts"
+    "overview" | "evolution" | "heatmap" | "maintenance" | "specs" | "features" | "pricing" | "offers" | "reviews" | "parts"
   >("overview");
 
   // Selected Color & Wheels state
@@ -389,6 +390,7 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
         <div className="flex border-b border-white/10 overflow-x-auto scrollbar-none space-x-2">
           {[
             { id: "overview", label: "Overview & Heatmap" },
+            { id: "evolution", label: "📜 Model Evolution & Heritage" },
             { id: "heatmap", label: "🔥 D3 Benchmark Heatmap" },
             { id: "maintenance", label: "🛠️ AI Predictive Maintenance" },
             { id: "specs", label: "Full Specifications Matrix" },
@@ -498,6 +500,9 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
               </div>
             </div>
 
+            {/* Embedded Historical Model Evolution Timeline */}
+            <ModelEvolutionTimeline vehicle={vehicle} />
+
             {/* Embedded D3 Performance Heatmap Section */}
             <D3VehicleHeatmap
               currentVehicle={vehicle}
@@ -510,6 +515,13 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
 
             {/* Embedded AI Predictive Maintenance Section */}
             <PredictiveMaintenancePanel vehicle={vehicle} />
+          </div>
+        )}
+
+        {/* TAB: MODEL EVOLUTION & HERITAGE */}
+        {activeTab === "evolution" && (
+          <div className="animate-fade-in space-y-4">
+            <ModelEvolutionTimeline vehicle={vehicle} />
           </div>
         )}
 
