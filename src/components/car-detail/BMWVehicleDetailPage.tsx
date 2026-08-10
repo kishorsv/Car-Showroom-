@@ -6,6 +6,7 @@ import { PredictiveMaintenancePanel } from "./PredictiveMaintenancePanel";
 import { ModelEvolutionTimeline } from "./ModelEvolutionTimeline";
 import { D3PerformanceDashboard } from "./D3PerformanceDashboard";
 import { VR3DViewer } from "../3d/VR3DViewer";
+import { VRModeToggle } from "../showroom/VRModeToggle";
 
 interface BMWVehicleDetailPageProps {
   vehicle: VehicleModel;
@@ -178,6 +179,7 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
             <span>🥽</span>
             <span>Launch VR Mode</span>
           </button>
+          <VRModeToggle vehicle={vehicle} allVehicles={allVehicles} compact={true} />
           <button
             onClick={() => onOpenRadarCompare(vehicle)}
             className="px-4 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-purple-400/40 text-purple-300 text-xs font-bold transition flex items-center space-x-1.5"

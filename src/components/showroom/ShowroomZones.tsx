@@ -6,6 +6,7 @@ import { ScrollParallaxShowcase } from "./ScrollParallaxShowcase";
 import { EngineSoundSimulator } from "./EngineSoundSimulator";
 import { MagneticCard } from "../ui/MagneticCard";
 import { VR3DViewer } from "../3d/VR3DViewer";
+import { VRModeToggle } from "./VRModeToggle";
 
 interface ShowroomZonesProps {
   vehicles: VehicleModel[];
@@ -120,7 +121,10 @@ export const ShowroomZones: React.FC<ShowroomZonesProps> = ({ vehicles, onSelect
                 Explore specialized BMW experience zones for M Performance, Electric i, X Series SUVs, and Bespoke Individual customization.
               </p>
             </div>
-            <EngineSoundSimulator vehicleName={featuredCar.name} category={featuredCar.category} />
+            <div className="flex flex-wrap items-center gap-3">
+              <VRModeToggle vehicle={featuredCar} allVehicles={vehicles} />
+              <EngineSoundSimulator vehicleName={featuredCar.name} category={featuredCar.category} />
+            </div>
           </div>
 
           {/* Zone Navigation Pills */}

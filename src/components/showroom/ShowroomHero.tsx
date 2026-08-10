@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "motion/react";
 import { VehicleModel } from "../../types";
+import { VRModeToggle } from "./VRModeToggle";
 
 interface ShowroomHeroProps {
   viewMode: "parallax" | "zones";
@@ -87,8 +88,8 @@ export const ShowroomHero: React.FC<ShowroomHeroProps> = ({
             Explore the complete BMW model line-up—from luxury sedans and powerful M Performance cars to groundbreaking 100% electric BMW i series. Configure in high definition with interactive 360° views and genuine BMW accessories.
           </motion.p>
 
-          {/* Interactive Mode Tabs */}
-          <motion.div variants={itemVariants} className="flex items-center space-x-3 pt-2">
+          {/* Interactive Mode Tabs & VR Mode Toggle */}
+          <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3 pt-2">
             <div className="bg-black/50 backdrop-blur-xl p-1.5 rounded-2xl border border-white/10 flex space-x-2">
               <button
                 onClick={() => setViewMode("parallax")}
@@ -112,6 +113,8 @@ export const ShowroomHero: React.FC<ShowroomHeroProps> = ({
                 🏛 BMW Category Pavilions
               </button>
             </div>
+
+            <VRModeToggle vehicle={featuredVehicle} />
           </motion.div>
         </div>
 
