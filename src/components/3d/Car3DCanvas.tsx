@@ -1,6 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { ConfiguratorState } from "../../types";
+import {
+  trigger3DHoverHaptic,
+  trigger3DSelectHaptic,
+  triggerHaptic,
+  getHapticEnabled,
+  setHapticEnabled,
+  onHapticTrigger,
+  isHapticSupported,
+} from "../../utils/haptics";
 
 interface Car3DCanvasProps {
   config: ConfiguratorState;
@@ -12,6 +21,10 @@ interface Car3DCanvasProps {
   headlightsOn?: boolean;
   isEngineRunning?: boolean;
   onEngineRev?: () => void;
+  onToggleDoors?: () => void;
+  onToggleHood?: () => void;
+  onToggleTrunk?: () => void;
+  onSelectPart?: (partName: string) => void;
 }
 
 export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
@@ -23,6 +36,11 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
   trunkOpen = false,
   headlightsOn = true,
   isEngineRunning = false,
+  onEngineRev,
+  onToggleDoors,
+  onToggleHood,
+  onToggleTrunk,
+  onSelectPart,
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
@@ -43,11 +61,31 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
   const rainParticlesRef = useRef<THREE.Points | null>(null);
 
   const [fps, setFps] = useState<number>(60);
+  const [hoveredPartInfo, setHoveredPartInfo] = useState<{ name: string; description: string } | null>(null);
+  const [isHapticActive, setIsHapticActive] = useState<boolean>(getHapticEnabled());
+  const [hapticPulse, setHapticPulse] = useState<boolean>(false);
 
   // Web Audio Synthesizer for Engine Sound
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const engineOscRef = useRef<OscillatorNode | null>(null);
-  const engineGainRef = useRef<GainNode | null>(null);
+
+  // Listen to global haptic triggers for visual indicator pulse
+  useEffect(() => {
+    const unsubscribe = onHapticTrigger((_pattern, _didVibrate) => {
+      setHapticPulse(true);
+      const timer = setTimeout(() => setHapticPulse(false), 220);
+      return () => clearTimeout(timer);
+    });
+    return unsubscribe;
+  }, []);
+
+  const toggleHaptics = () => {
+    const next = !isHapticActive;
+    setHapticEnabled(next);
+    setIsHapticActive(next);
+    if (next) {
+      triggerHaptic("medium");
+    }
+  };
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -134,6 +172,10 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
     bodyMesh.position.y = 0.55;
     bodyMesh.castShadow = true;
+    bodyMesh.userData = {
+      partName: "Paint & Bodywork",
+      description: "Click to select custom exterior paint and surface finish",
+    };
     bodyMeshRef.current = bodyMesh;
     carGroup.add(bodyMesh);
 
@@ -149,6 +191,10 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     roofMesh.position.set(0, 1.1, -0.2);
     roofMesh.rotation.x = -0.15;
     roofMesh.castShadow = true;
+    roofMesh.userData = {
+      partName: "Cockpit Canopy & Roof",
+      description: "Lightweight carbon fiber canopy with laser panoramic glass",
+    };
     carGroup.add(roofMesh);
 
     // Glass Windshield
@@ -163,6 +209,10 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     });
     const glassMesh = new THREE.Mesh(glassGeo, glassMat);
     glassMesh.position.set(0, 1.05, 0.2);
+    glassMesh.userData = {
+      partName: "Cockpit Windshield",
+      description: "Acoustic thermal windshield with HUD display glass",
+    };
     carGroup.add(glassMesh);
 
     // Carbon Aero Front Splitter
@@ -175,6 +225,10 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     const splitter = new THREE.Mesh(splitterGeo, carbonMat);
     splitter.position.set(0, 0.18, 2.15);
     splitter.castShadow = true;
+    splitter.userData = {
+      partName: "Carbon Aero Splitter",
+      description: "High-downforce carbon front splitter for track performance",
+    };
     carGroup.add(splitter);
 
     // Rear Active GT Wing Group
@@ -183,6 +237,10 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     const wingBladeGeo = new THREE.BoxGeometry(2.0, 0.05, 0.4);
     const wingBlade = new THREE.Mesh(wingBladeGeo, carbonMat);
     wingBlade.castShadow = true;
+    wingBlade.userData = {
+      partName: "Active Rear GT Wing",
+      description: "Adjustable carbon fiber rear wing with active DRS flap",
+    };
     wingGroup.add(wingBlade);
 
     // Wing Support Pillars
@@ -200,6 +258,10 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     leftDoorGroup.position.set(0.95, 0.7, 0.2);
     const doorPanelGeo = new THREE.BoxGeometry(0.1, 0.6, 1.2);
     const leftDoorPanel = new THREE.Mesh(doorPanelGeo, bodyMat);
+    leftDoorPanel.userData = {
+      partName: "Left Butterfly Door",
+      description: "Click to toggle butterfly door open or closed",
+    };
     leftDoorGroup.add(leftDoorPanel);
     leftDoorRef.current = leftDoorGroup;
     carGroup.add(leftDoorGroup);
@@ -208,6 +270,10 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     const rightDoorGroup = new THREE.Group();
     rightDoorGroup.position.set(-0.95, 0.7, 0.2);
     const rightDoorPanel = new THREE.Mesh(doorPanelGeo, bodyMat);
+    rightDoorPanel.userData = {
+      partName: "Right Butterfly Door",
+      description: "Click to toggle butterfly door open or closed",
+    };
     rightDoorGroup.add(rightDoorPanel);
     rightDoorRef.current = rightDoorGroup;
     carGroup.add(rightDoorGroup);
@@ -217,6 +283,10 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     hoodGroup.position.set(0, 0.75, 1.2);
     const hoodMeshGeo = new THREE.BoxGeometry(1.6, 0.08, 1.2);
     const hoodMesh = new THREE.Mesh(hoodMeshGeo, bodyMat);
+    hoodMesh.userData = {
+      partName: "Carbon Fiber Hood",
+      description: "Click to toggle front hood open or closed",
+    };
     hoodGroup.add(hoodMesh);
     hoodRef.current = hoodGroup;
     carGroup.add(hoodGroup);
@@ -226,6 +296,10 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     trunkGroup.position.set(0, 0.8, -1.2);
     const trunkMeshGeo = new THREE.BoxGeometry(1.7, 0.08, 1.2);
     const trunkMesh = new THREE.Mesh(trunkMeshGeo, bodyMat);
+    trunkMesh.userData = {
+      partName: "V12 Engine Bay Cover",
+      description: "Click to reveal twin-turbo V12 engine block",
+    };
     trunkGroup.add(trunkMesh);
 
     // Detailed Engine Block inside Trunk
@@ -233,6 +307,10 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     const engineBlockMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.9, roughness: 0.2 });
     const engineBlock = new THREE.Mesh(engineBlockGeo, engineBlockMat);
     engineBlock.position.set(0, -0.25, 0);
+    engineBlock.userData = {
+      partName: "800HP V12 Engine",
+      description: "Click to rev twin-turbo V12 engine audio synthesizer",
+    };
     trunkGroup.add(engineBlock);
 
     trunkRef.current = trunkGroup;
@@ -271,26 +349,34 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
       roughness: 0.2,
     });
 
-    const createWheel = (x: number, y: number, z: number) => {
+    const createWheel = (x: number, y: number, z: number, wheelName: string) => {
       const wGroup = new THREE.Group();
       wGroup.position.set(x, y, z);
       const tire = new THREE.Mesh(wheelGeo, wheelMat);
       tire.castShadow = true;
+      tire.userData = {
+        partName: wheelName,
+        description: "Click to customize rim design & brake caliper colors",
+      };
       wGroup.add(tire);
 
       // Caliper
       const caliperGeo = new THREE.BoxGeometry(0.08, 0.2, 0.15);
       const caliper = new THREE.Mesh(caliperGeo, caliperMat);
       caliper.position.set(0, 0.1, 0);
+      caliper.userData = {
+        partName: `${wheelName} Brake Caliper`,
+        description: "High-performance ceramic brake caliper",
+      };
       wGroup.add(caliper);
 
       return wGroup;
     };
 
-    const fw1 = createWheel(0.95, 0.38, 1.4);
-    const fw2 = createWheel(-0.95, 0.38, 1.4);
-    const rw1 = createWheel(0.98, 0.38, -1.4);
-    const rw2 = createWheel(-0.98, 0.38, -1.4);
+    const fw1 = createWheel(0.95, 0.38, 1.4, "Front Right Wheel & Caliper");
+    const fw2 = createWheel(-0.95, 0.38, 1.4, "Front Left Wheel & Caliper");
+    const rw1 = createWheel(0.98, 0.38, -1.4, "Rear Right Wheel & Caliper");
+    const rw2 = createWheel(-0.98, 0.38, -1.4, "Rear Left Wheel & Caliper");
 
     carGroup.add(fw1);
     carGroup.add(fw2);
@@ -322,7 +408,82 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     scene.add(particleSystem);
     rainParticlesRef.current = particleSystem;
 
-    // 6. Animation Loop & Control Loop
+    // 6. Raycaster Setup for 3D Component Hover & Haptics
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let currentHoveredName: string | null = null;
+
+    const domElement = renderer.domElement;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const rect = domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const intersects = raycaster.intersectObjects(carGroup.children, true);
+
+      let foundPart: { name: string; description: string } | null = null;
+      for (const hit of intersects) {
+        if (hit.object.userData && hit.object.userData.partName) {
+          foundPart = {
+            name: hit.object.userData.partName,
+            description: hit.object.userData.description || "",
+          };
+          break;
+        }
+      }
+
+      if (foundPart?.name !== currentHoveredName) {
+        currentHoveredName = foundPart?.name || null;
+        if (foundPart) {
+          // Trigger subtle Vibration API haptic feedback on hovering 3D component
+          trigger3DHoverHaptic();
+          setHoveredPartInfo(foundPart);
+          domElement.style.cursor = "pointer";
+        } else {
+          setHoveredPartInfo(null);
+          domElement.style.cursor = "grab";
+        }
+      }
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      const rect = domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const intersects = raycaster.intersectObjects(carGroup.children, true);
+
+      for (const hit of intersects) {
+        if (hit.object.userData && hit.object.userData.partName) {
+          const partName = hit.object.userData.partName as string;
+          // Trigger medium haptic vibration on selecting/clicking 3D component
+          trigger3DSelectHaptic();
+
+          if (partName.includes("Door")) {
+            if (onToggleDoors) onToggleDoors();
+          } else if (partName.includes("Hood")) {
+            if (onToggleHood) onToggleHood();
+          } else if (partName.includes("Engine") || partName.includes("V12")) {
+            if (onToggleTrunk) onToggleTrunk();
+            if (onEngineRev) onEngineRev();
+            playEngineRevSound();
+          } else if (partName.includes("Wheel") || partName.includes("Rim")) {
+            if (onSelectPart) onSelectPart("wheels");
+          } else if (partName.includes("Paint") || partName.includes("Bodywork")) {
+            if (onSelectPart) onSelectPart("paint");
+          }
+          break;
+        }
+      }
+    };
+
+    domElement.addEventListener("pointermove", handlePointerMove);
+    domElement.addEventListener("pointerdown", handlePointerDown);
+
+    // 7. Animation Loop & Control Loop
     let animationFrameId: number;
     let lastTime = performance.now();
     let frameCount = 0;
@@ -415,6 +576,8 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
     window.addEventListener("resize", handleResize);
 
     return () => {
+      domElement.removeEventListener("pointermove", handlePointerMove);
+      domElement.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animationFrameId);
       if (rendererRef.current && rendererRef.current.domElement) {
@@ -461,6 +624,7 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
 
   // Sound Synth Generator for Engine Start / Rev
   const playEngineRevSound = () => {
+    triggerHaptic("heavy");
     try {
       if (!audioCtxRef.current) {
         const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
@@ -498,13 +662,50 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
       {/* 3D WebGL Canvas Container */}
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      {/* Floating HUD Performance Stats */}
-      <div className="absolute top-4 left-4 z-10 flex items-center space-x-3 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-slate-700/60 text-xs font-mono text-slate-300">
-        <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-        <span>3D WEBGL ENGINE: {fps} FPS</span>
-        <span className="text-slate-600">|</span>
-        <span className="text-sky-400 font-semibold">{environmentMode.toUpperCase()}</span>
+      {/* Floating HUD Performance Stats & Haptics Control */}
+      <div className="absolute top-4 left-4 z-10 flex flex-wrap items-center gap-2">
+        <div className="flex items-center space-x-3 bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-slate-700/60 text-xs font-mono text-slate-300">
+          <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>3D WEBGL: {fps} FPS</span>
+          <span className="text-slate-600">|</span>
+          <span className="text-sky-400 font-semibold">{environmentMode.toUpperCase()}</span>
+        </div>
+
+        {/* Vibration API Haptic Feedback HUD Toggle & Indicator */}
+        <button
+          onClick={toggleHaptics}
+          className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-full border text-xs font-mono font-bold transition shadow-lg ${
+            isHapticActive
+              ? hapticPulse
+                ? "bg-purple-500/80 text-white border-purple-300 scale-105 ring-2 ring-purple-400/50"
+                : "bg-purple-900/60 text-purple-200 border-purple-500/40 hover:bg-purple-800/80"
+              : "bg-slate-900/80 text-slate-400 border-slate-700/60 hover:text-slate-200"
+          }`}
+          title="Toggle Vibration API Haptic Feedback for 3D component hover"
+        >
+          <span className={`text-sm ${hapticPulse ? "animate-bounce" : ""}`}>📳</span>
+          <span>Haptics: {isHapticActive ? "ON" : "OFF"}</span>
+          {isHapticActive && isHapticSupported() && (
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+          )}
+        </button>
       </div>
+
+      {/* Hovered 3D Component Active Haptic Tooltip Overlay */}
+      {hoveredPartInfo && (
+        <div className="absolute top-16 left-4 z-10 bg-slate-900/95 border border-cyan-500/50 p-3 rounded-2xl shadow-2xl backdrop-blur-md max-w-xs animate-fade-in pointer-events-none">
+          <div className="flex items-center space-x-2 text-cyan-400 font-mono font-bold text-xs uppercase tracking-wider">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+            <span>3D Component Hovered</span>
+          </div>
+          <h4 className="text-sm font-black text-white mt-0.5">{hoveredPartInfo.name}</h4>
+          <p className="text-[11px] text-slate-300 font-sans mt-0.5">{hoveredPartInfo.description}</p>
+          <div className="mt-2 pt-1.5 border-t border-slate-800 flex items-center justify-between text-[10px] font-mono text-purple-300">
+            <span>📳 Haptic Pulse Triggered</span>
+            <span className="text-emerald-400 font-bold">Vibration API Active</span>
+          </div>
+        </div>
+      )}
 
       {/* Audio Engine Rev Button */}
       <button

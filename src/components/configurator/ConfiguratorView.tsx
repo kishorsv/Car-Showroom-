@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { VehicleModel, ConfiguratorState, SavedBuild } from "../../types";
 import { Car3DCanvas } from "../3d/Car3DCanvas";
+import { trigger3DHoverHaptic, trigger3DSelectHaptic, triggerHaptic } from "../../utils/haptics";
 
 interface ConfiguratorViewProps {
   vehicle: VehicleModel;
@@ -71,6 +72,7 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
   // Trigger Server-Side Gemini AI Designer
   const handleAiDesign = async () => {
     if (!aiPrompt.trim()) return;
+    trigger3DSelectHaptic();
     setIsAiDesigning(true);
     setAiDesignResult(null);
 
@@ -87,6 +89,7 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
       const data = await res.json();
       if (data.success) {
         setAiDesignResult(data);
+        triggerHaptic("success");
         // Apply AI generated configuration directly into live Three.js 3D canvas!
         setConfig((prev) => ({
           ...prev,
@@ -112,6 +115,7 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
 
   // Save current build
   const handleSave = () => {
+    trigger3DSelectHaptic();
     const build: SavedBuild = {
       id: `BUILD-${Math.floor(1000 + Math.random() * 9000)}`,
       name: `${vehicle.name} Custom Build`,
@@ -133,17 +137,22 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
         <div>
           <div className="flex items-center space-x-2 text-cyan-400 font-extrabold text-xs uppercase tracking-widest mb-1">
             <span>AUREX 3D CONFIGURATOR ENGINE</span>
+            <span className="text-purple-400 text-[10px] bg-purple-900/50 px-2 py-0.5 rounded-full border border-purple-500/30">📳 HAPTIC HOVER ACTIVE</span>
           </div>
           <h2 className="text-2xl font-black text-white">{vehicle.name}</h2>
           <p className="text-xs text-white/60 mt-1">
-            Customize paint, aero package, wheels, cockpit materials, and personal laser signature.
+            Hover over 3D car components or UI controls to trigger subtle haptic device feedback.
           </p>
         </div>
 
         {/* Tab Switcher */}
         <div className="flex bg-black/30 p-1.5 rounded-2xl border border-white/10">
           <button
-            onClick={() => setActiveTab("3d-studio")}
+            onMouseEnter={() => trigger3DHoverHaptic()}
+            onClick={() => {
+              trigger3DSelectHaptic();
+              setActiveTab("3d-studio");
+            }}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition ${
               activeTab === "3d-studio" ? "bg-cyan-500 text-slate-950 font-extrabold shadow-lg shadow-cyan-500/20" : "text-white/60 hover:text-white"
             }`}
@@ -151,7 +160,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
             3D Studio Configurator
           </button>
           <button
-            onClick={() => setActiveTab("ai-designer")}
+            onMouseEnter={() => trigger3DHoverHaptic()}
+            onClick={() => {
+              trigger3DSelectHaptic();
+              setActiveTab("ai-designer");
+            }}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
               activeTab === "ai-designer" ? "bg-cyan-500 text-slate-950 font-extrabold shadow-lg shadow-cyan-500/20" : "text-white/60 hover:text-white"
             }`}
@@ -177,6 +190,9 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
               hoodOpen={hoodOpen}
               trunkOpen={trunkOpen}
               headlightsOn={headlightsOn}
+              onToggleDoors={() => setDoorsOpen((prev) => !prev)}
+              onToggleHood={() => setHoodOpen((prev) => !prev)}
+              onToggleTrunk={() => setTrunkOpen((prev) => !prev)}
             />
           </div>
 
@@ -187,7 +203,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
               {(["Front 3/4", "Rear 3/4", "Side", "Cockpit", "Orbit"] as const).map((view) => (
                 <button
                   key={view}
-                  onClick={() => setCameraView(view)}
+                  onMouseEnter={() => trigger3DHoverHaptic()}
+                  onClick={() => {
+                    trigger3DSelectHaptic();
+                    setCameraView(view);
+                  }}
                   className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase transition ${
                     cameraView === view ? "bg-cyan-500/20 border border-cyan-400/40 text-cyan-300" : "text-white/60 hover:text-white"
                   }`}
@@ -200,7 +220,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
             {/* Interactive Part Toggles */}
             <div className="flex items-center space-x-2">
               <button
-                onClick={() => setDoorsOpen(!doorsOpen)}
+                onMouseEnter={() => trigger3DHoverHaptic()}
+                onClick={() => {
+                  trigger3DSelectHaptic();
+                  setDoorsOpen(!doorsOpen);
+                }}
                 className={`px-3 py-1.5 rounded-xl border text-[10px] font-bold uppercase transition ${
                   doorsOpen ? "bg-cyan-500/30 border-cyan-400 text-cyan-300" : "bg-black/30 border-white/10 text-white/60"
                 }`}
@@ -209,7 +233,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
               </button>
 
               <button
-                onClick={() => setHoodOpen(!hoodOpen)}
+                onMouseEnter={() => trigger3DHoverHaptic()}
+                onClick={() => {
+                  trigger3DSelectHaptic();
+                  setHoodOpen(!hoodOpen);
+                }}
                 className={`px-3 py-1.5 rounded-xl border text-[10px] font-bold uppercase transition ${
                   hoodOpen ? "bg-cyan-500/30 border-cyan-400 text-cyan-300" : "bg-black/30 border-white/10 text-white/60"
                 }`}
@@ -218,7 +246,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
               </button>
 
               <button
-                onClick={() => setTrunkOpen(!trunkOpen)}
+                onMouseEnter={() => trigger3DHoverHaptic()}
+                onClick={() => {
+                  trigger3DSelectHaptic();
+                  setTrunkOpen(!trunkOpen);
+                }}
                 className={`px-3 py-1.5 rounded-xl border text-[10px] font-bold uppercase transition ${
                   trunkOpen ? "bg-cyan-500/30 border-cyan-400 text-cyan-300" : "bg-black/30 border-white/10 text-white/60"
                 }`}
@@ -232,7 +264,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
               <span className="text-[10px] font-bold text-white/50 uppercase">Environment:</span>
               <select
                 value={environmentMode}
-                onChange={(e) => setEnvironmentMode(e.target.value as any)}
+                onMouseEnter={() => trigger3DHoverHaptic()}
+                onChange={(e) => {
+                  trigger3DSelectHaptic();
+                  setEnvironmentMode(e.target.value as any);
+                }}
                 className="bg-black/30 border border-white/10 text-white px-3 py-1.5 rounded-xl text-xs focus:outline-none"
               >
                 <option value="Studio" className="bg-slate-900">Studio Spotlight</option>
@@ -255,7 +291,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
                   {vehicle.colors.map((c) => (
                     <button
                       key={c.hex}
-                      onClick={() => setConfig({ ...config, paintColor: c.hex, paintFinish: c.type as any })}
+                      onMouseEnter={() => trigger3DHoverHaptic()}
+                      onClick={() => {
+                        trigger3DSelectHaptic();
+                        setConfig({ ...config, paintColor: c.hex, paintFinish: c.type as any });
+                      }}
                       className={`relative h-10 rounded-xl border-2 transition-transform transform active:scale-95 ${
                         config.paintColor === c.hex ? "border-cyan-400 scale-105 shadow-lg shadow-cyan-500/30" : "border-white/10 hover:border-white/30"
                       }`}
@@ -269,7 +309,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
                   {(["gloss", "matte", "pearlescent", "satin"] as const).map((finish) => (
                     <button
                       key={finish}
-                      onClick={() => setConfig({ ...config, paintFinish: finish })}
+                      onMouseEnter={() => trigger3DHoverHaptic()}
+                      onClick={() => {
+                        trigger3DSelectHaptic();
+                        setConfig({ ...config, paintFinish: finish });
+                      }}
                       className={`flex-1 py-1.5 rounded-lg text-[10px] font-bold uppercase border transition ${
                         config.paintFinish === finish ? "bg-cyan-500 border-cyan-400 text-slate-950 font-extrabold" : "bg-black/30 border-white/10 text-white/60"
                       }`}
@@ -287,7 +331,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
                   {vehicle.wheelOptions.map((w) => (
                     <button
                       key={w.name}
-                      onClick={() => setConfig({ ...config, wheelDesign: w.name, wheelSize: w.size })}
+                      onMouseEnter={() => trigger3DHoverHaptic()}
+                      onClick={() => {
+                        trigger3DSelectHaptic();
+                        setConfig({ ...config, wheelDesign: w.name, wheelSize: w.size });
+                      }}
                       className={`w-full p-2.5 rounded-xl border text-left text-xs transition flex justify-between items-center ${
                         config.wheelDesign === w.name ? "bg-cyan-500/20 border-cyan-400 text-white font-bold" : "bg-black/30 border-white/10 text-white/60"
                       }`}
@@ -304,7 +352,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
                     {["#06b6d4", "#38bdf8", "#e11d48", "#eab308", "#10b981", "#ffffff"].map((hex) => (
                       <button
                         key={hex}
-                        onClick={() => setConfig({ ...config, caliperColor: hex })}
+                        onMouseEnter={() => trigger3DHoverHaptic()}
+                        onClick={() => {
+                          trigger3DSelectHaptic();
+                          setConfig({ ...config, caliperColor: hex });
+                        }}
                         className={`w-8 h-8 rounded-full border-2 ${config.caliperColor === hex ? "border-cyan-400 scale-110 shadow-md shadow-cyan-500/40" : "border-transparent opacity-80"}`}
                         style={{ backgroundColor: hex }}
                       />
@@ -321,8 +373,12 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
                   <input
                     type="checkbox"
                     checked={config.carbonPackage}
-                    onChange={(e) => setConfig({ ...config, carbonPackage: e.target.checked })}
-                    className="w-4 h-4 accent-cyan-400"
+                    onMouseEnter={() => trigger3DHoverHaptic()}
+                    onChange={(e) => {
+                      trigger3DSelectHaptic();
+                      setConfig({ ...config, carbonPackage: e.target.checked });
+                    }}
+                    className="w-4 h-4 accent-cyan-400 cursor-pointer"
                   />
                 </div>
               </div>
@@ -334,6 +390,7 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
                   type="text"
                   placeholder="e.g. ALEXANDER VANCE 01/50"
                   value={config.customNameplate}
+                  onMouseEnter={() => trigger3DHoverHaptic()}
                   onChange={(e) => setConfig({ ...config, customNameplate: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-xl bg-black/30 border border-white/10 text-xs font-mono text-cyan-300 focus:outline-none focus:border-cyan-400/50"
                 />
@@ -355,12 +412,14 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
               <textarea
                 rows={4}
                 value={aiPrompt}
+                onMouseEnter={() => trigger3DHoverHaptic()}
                 onChange={(e) => setAiPrompt(e.target.value)}
                 placeholder="Describe your desired paint, wheels, interior ambient lights, wing, and sound..."
                 className="w-full p-4 rounded-2xl bg-black/30 border border-white/10 text-xs text-white focus:outline-none focus:border-cyan-400/50"
               />
 
               <button
+                onMouseEnter={() => trigger3DHoverHaptic()}
                 onClick={handleAiDesign}
                 disabled={isAiDesigning}
                 className="w-full py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-cyan-500/20 transition disabled:opacity-50"
@@ -392,6 +451,7 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
 
             <div className="grid grid-cols-2 gap-2">
               <button
+                onMouseEnter={() => trigger3DHoverHaptic()}
                 onClick={handleSave}
                 className="py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase border border-white/10 backdrop-blur-md transition"
               >
@@ -399,7 +459,11 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
               </button>
 
               <button
-                onClick={() => onReserveVehicle(vehicle, config)}
+                onMouseEnter={() => trigger3DHoverHaptic()}
+                onClick={() => {
+                  trigger3DSelectHaptic();
+                  onReserveVehicle(vehicle, config);
+                }}
                 className="py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs uppercase shadow-lg shadow-cyan-500/20 transition"
               >
                 Reserve Vehicle ($5,000)
