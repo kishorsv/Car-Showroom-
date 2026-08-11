@@ -7,6 +7,7 @@ import { ModelEvolutionTimeline } from "./ModelEvolutionTimeline";
 import { D3PerformanceDashboard } from "./D3PerformanceDashboard";
 import { VR3DViewer } from "../3d/VR3DViewer";
 import { VRModeToggle } from "../showroom/VRModeToggle";
+import { ClimateEnvironmentToggle, ClimateOverlay, getClimateFilterStyle, ClimateMode } from "./ClimateEnvironmentToggle";
 
 interface BMWVehicleDetailPageProps {
   vehicle: VehicleModel;
@@ -35,6 +36,10 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
 
   // VR Mode Modal State
   const [isVRModalOpen, setIsVRModalOpen] = useState<boolean>(false);
+
+  // Climate & Environment Simulation State
+  const [climateMode, setClimateMode] = useState<ClimateMode>("clear");
+  const [climateIntensity, setClimateIntensity] = useState<number>(100);
 
   // Active Detail Tab (Overview, Dyno Performance, Model Evolution, Heatmap Benchmark, Predictive Maintenance, Specs, Features, Pricing/Finance, Offers, Reviews, Parts & Accessories)
   const [activeTab, setActiveTab] = useState<
@@ -204,10 +209,14 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
               src={activeImageUrl}
               alt={vehicle.name}
               className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+              style={getClimateFilterStyle(climateMode, climateIntensity)}
             />
 
+            {/* Weather Particle & Atmosphere FX Overlay */}
+            <ClimateOverlay mode={climateMode} intensity={climateIntensity} />
+
             {/* Overlaid Badges */}
-            <div className="absolute top-4 left-4 flex flex-col space-y-2">
+            <div className="absolute top-4 left-4 flex flex-col space-y-2 z-20">
               <span className="px-3 py-1 rounded-full bg-black/70 border border-white/20 text-white text-[10px] font-mono uppercase font-bold backdrop-blur-md">
                 📸 {galleryAngles.find((a) => a.url === activeImageUrl)?.label || "Hero View"}
               </span>
@@ -217,7 +226,7 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
             </div>
 
             {/* Zoom & VR Mode Buttons */}
-            <div className="absolute top-4 right-4 flex items-center space-x-2">
+            <div className="absolute top-4 right-4 flex items-center space-x-2 z-20">
               <button
                 onClick={() => setIsVRModalOpen(true)}
                 className="bg-purple-600/90 hover:bg-purple-500 text-white px-3 py-2 rounded-full border border-purple-400/50 backdrop-blur-md transition transform hover:scale-105 flex items-center space-x-1.5 text-xs font-bold font-mono shadow-lg shadow-purple-600/30"
@@ -241,7 +250,7 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
             </div>
 
             {/* Dynamic Bottom Watermark */}
-            <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 rounded-2xl">
+            <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 rounded-2xl z-20">
               <div>
                 <h1 className="text-xl md:text-2xl font-black text-white uppercase tracking-tight">{vehicle.name}</h1>
                 <p className="text-xs text-blue-300 font-mono font-medium">{vehicle.tagline}</p>
@@ -252,6 +261,14 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Climate & Environment Control Panel Toggle */}
+          <ClimateEnvironmentToggle
+            currentMode={climateMode}
+            intensity={climateIntensity}
+            onModeChange={setClimateMode}
+            onIntensityChange={setClimateIntensity}
+          />
 
           {/* Gallery Angle Thumbnails Selector */}
           <div className="space-y-2">
@@ -932,13 +949,19 @@ export const BMWVehicleDetailPage: React.FC<BMWVehicleDetailPageProps> = ({
             ✕
           </button>
 
-          <div className="relative max-w-6xl max-h-[90vh] flex flex-col items-center justify-center overflow-hidden">
-            <img
-              src={activeImageUrl}
-              alt="Zoom view"
-              className="max-w-full max-h-[80vh] object-contain transition-transform duration-300 rounded-2xl"
-              style={{ transform: `scale(${zoomLevel})` }}
-            />
+          <div className="relative max-w-6xl max-h-[90vh] flex flex-col items-center justify-center overflow-hidden rounded-2xl">
+            <div className="relative overflow-hidden rounded-2xl">
+              <img
+                src={activeImageUrl}
+                alt="Zoom view"
+                className="max-w-full max-h-[80vh] object-contain transition-transform duration-300 rounded-2xl"
+                style={{
+                  transform: `scale(${zoomLevel})`,
+                  ...getClimateFilterStyle(climateMode, climateIntensity),
+                }}
+              />
+              <ClimateOverlay mode={climateMode} intensity={climateIntensity} />
+            </div>
 
             {/* Zoom Controls Bar */}
             <div className="mt-4 flex items-center space-x-4 bg-black/80 border border-white/20 px-6 py-2.5 rounded-full backdrop-blur-md">
