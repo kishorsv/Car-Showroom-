@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { VehicleModel, ConfiguratorState, SavedBuild } from "../../types";
 import { Car3DCanvas } from "../3d/Car3DCanvas";
+import { D3BuildPerformanceRadar } from "./D3BuildPerformanceRadar";
 import { trigger3DHoverHaptic, trigger3DSelectHaptic, triggerHaptic } from "../../utils/haptics";
 
 interface ConfiguratorViewProps {
@@ -278,6 +279,9 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
               </select>
             </div>
           </div>
+
+          {/* Real-time D3 Build Performance Radar Chart */}
+          <D3BuildPerformanceRadar vehicle={vehicle} config={config} />
         </div>
 
         {/* Right Column: Customization Controls Panel */}
