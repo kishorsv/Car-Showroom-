@@ -270,7 +270,16 @@ export function App() {
       <AudioEngine activeTab={activeTab} />
 
       {/* Floating AI Concierge Widget */}
-      <AIConciergeWidget currentVehicle={selectedVehicle} onNavigateTab={(t) => setActiveTab(t as any)} />
+      <AIConciergeWidget
+        currentVehicle={selectedVehicle}
+        allVehicles={BMW_VEHICLES}
+        onNavigateTab={(t) => setActiveTab(t as any)}
+        onSelectVehicle={(vehicle) => {
+          setSelectedVehicle(vehicle);
+          setSelectedDetailVehicle(vehicle);
+          setActiveTab("configurator");
+        }}
+      />
 
       {/* Authentication Modal */}
       {isAuthOpen && (

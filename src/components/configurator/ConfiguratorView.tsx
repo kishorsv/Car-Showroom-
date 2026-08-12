@@ -58,6 +58,38 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
   const [isAiDesigning, setIsAiDesigning] = useState<boolean>(false);
   const [aiDesignResult, setAiDesignResult] = useState<any>(null);
 
+  // Listen to hands-free Web Speech API voice commands from AI Concierge Widget
+  React.useEffect(() => {
+    const handleVoiceConfigUpdate = (e: CustomEvent) => {
+      if (e.detail) {
+        setConfig((prev) => ({
+          ...prev,
+          ...e.detail,
+        }));
+      }
+    };
+
+    const handleVoice3DAction = (e: CustomEvent) => {
+      if (e.detail?.action) {
+        const action = e.detail.action;
+        if (action === "toggle-doors" || action === "open-doors") setDoorsOpen(true);
+        else if (action === "close-doors") setDoorsOpen(false);
+        else if (action === "toggle-hood" || action === "open-hood") setHoodOpen(true);
+        else if (action === "close-hood") setHoodOpen(false);
+        else if (action === "toggle-headlights" || action === "headlights-on") setHeadlightsOn(true);
+        else if (action === "headlights-off") setHeadlightsOn(false);
+      }
+    };
+
+    window.addEventListener("aqenix-voice-config-update", handleVoiceConfigUpdate as EventListener);
+    window.addEventListener("aqenix-voice-3d-action", handleVoice3DAction as EventListener);
+
+    return () => {
+      window.removeEventListener("aqenix-voice-config-update", handleVoiceConfigUpdate as EventListener);
+      window.removeEventListener("aqenix-voice-3d-action", handleVoice3DAction as EventListener);
+    };
+  }, []);
+
   // Calculate customized total price
   const calculateTotalPrice = () => {
     let total = vehicle.price;
