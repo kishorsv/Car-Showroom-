@@ -420,7 +420,7 @@ export const FinanceAndBooking: React.FC<FinanceAndBookingProps> = ({
       {activeTab === "finance-calc" && (
         <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 md:p-8 shadow-xl max-w-3xl mx-auto space-y-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">Aurex Financial Services</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">Aqenix Financial Services</span>
             <h2 className="text-2xl font-black text-white mt-1">Lease & Loan Estimator</h2>
             <p className="text-xs text-white/60">Customize down payments, term length, and interest rates.</p>
           </div>
@@ -504,7 +504,7 @@ export const FinanceAndBooking: React.FC<FinanceAndBookingProps> = ({
           <div className="flex justify-between items-center">
             <div>
               <h2 className="text-xl font-bold text-white">Bespoke Store & Chronographs</h2>
-              <p className="text-xs text-white/60">Exclusive luxury accessories tailored for Aurex owners.</p>
+              <p className="text-xs text-white/60">Exclusive luxury accessories tailored for Aqenix owners.</p>
             </div>
             {cartItems.length > 0 && (
               <button
@@ -521,7 +521,7 @@ export const FinanceAndBooking: React.FC<FinanceAndBookingProps> = ({
 
           {storeCheckoutSuccess && (
             <div className="p-4 bg-black/30 border border-cyan-400/40 rounded-2xl text-xs text-cyan-300 text-center font-bold">
-              Order Processed! Thank you for purchasing from the Aurex Store.
+              Order Processed! Thank you for purchasing from the Aqenix Store.
             </div>
           )}
 

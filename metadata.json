@@ -1,6 +1,6 @@
 {
-  "name": "BMW Virtual Showroom",
-  "description": "World-Class BMW Premium Virtual Showroom featuring the complete BMW Model Range, 360° Interactive Experience, M Performance Studio, Genuine Accessories, Financial Services & Dealer Network",
+  "name": "Aqenix Motors",
+  "description": "World-Class Aqenix Motors Premium Virtual Showroom featuring the complete BMW & Aqenix Model Range, 360° Interactive Experience, M Performance Studio, Genuine Accessories, Financial Services & Dealer Network",
   "requestFramePermissions": ["camera", "microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

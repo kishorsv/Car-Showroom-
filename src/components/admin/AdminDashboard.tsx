@@ -26,7 +26,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ vehicles }) => {
       <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <div className="flex items-center space-x-2 text-cyan-400 font-extrabold text-xs uppercase tracking-widest mb-1">
-            <span>AUREX GLOBAL OPERATIONS CENTER</span>
+            <span>AQENIX GLOBAL OPERATIONS CENTER</span>
           </div>
           <h2 className="text-2xl font-black text-white">Admin Management Portal</h2>
           <p className="text-xs text-white/60">Inventory allocation, pricing controls, VIP bookings, and revenue analytics.</p>

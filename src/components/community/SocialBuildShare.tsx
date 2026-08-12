@@ -201,9 +201,9 @@ export const SocialBuildShare: React.FC<SocialBuildShareProps> = ({
           audioText
         }
       });
-      showToast("✨ Published build card directly to Aurex Owners Community Feed!");
+      showToast("✨ Published build card directly to Aqenix Owners Community Feed!");
     } else {
-      showToast("✨ Published build card directly to Aurex Owners Community Feed!");
+      showToast("✨ Published build card directly to Aqenix Owners Community Feed!");
     }
   };
 
@@ -241,7 +241,7 @@ export const SocialBuildShare: React.FC<SocialBuildShareProps> = ({
               Export & Share Your Bespoke BMW Spec
             </h2>
             <p className="text-xs text-white/70 leading-relaxed">
-              Generate a high-resolution social post preview card, customize hashtags, and broadcast your custom build directly to X, LinkedIn, WhatsApp, or the Aurex Community feed.
+              Generate a high-resolution social post preview card, customize hashtags, and broadcast your custom build directly to X, LinkedIn, WhatsApp, or the Aqenix Community feed.
             </p>
           </div>
 
@@ -510,7 +510,7 @@ export const SocialBuildShare: React.FC<SocialBuildShareProps> = ({
                 onClick={handlePublishToCommunity}
                 className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs font-mono uppercase tracking-wider shadow-lg shadow-cyan-500/30 transition flex items-center justify-center space-x-2"
               >
-                <span>✨ Publish to Aurex Community Feed</span>
+                <span>✨ Publish to Aqenix Community Feed</span>
               </button>
             </div>
           </div>

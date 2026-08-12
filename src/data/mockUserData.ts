@@ -1,9 +1,9 @@
 import { UserProfile, StoreItem } from "../types";
 
 export const INITIAL_USER_PROFILE: UserProfile = {
-  id: "USR-AUREX-8809",
+  id: "USR-AQENIX-8809",
   name: "Alexander Vance",
-  email: "alexander.vance@aurex-motors.com",
+  email: "alexander.vance@aqenix-motors.com",
   phone: "+1 (310) 882-9011",
   avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
   address: {
@@ -64,13 +64,13 @@ export const INITIAL_USER_PROFILE: UserProfile = {
   orderHistory: [
     {
       id: "ORD-99182",
-      vehicleName: "Aurex Apex GT Bespoke",
+      vehicleName: "Aqenix Apex GT Bespoke",
       configSummary: "Monaco Midnight Blue, Forged Aerodiscs, Track Carbon Wing",
       totalPrice: 3595000,
       depositPaid: 100000,
       orderDate: "2026-07-28",
       status: "In Production",
-      trackingNumber: "AURX-SHIP-99102",
+      trackingNumber: "AQNX-SHIP-99102",
       estimatedDeliveryDate: "2026-09-15",
       invoiceUrl: "#",
     },
@@ -91,12 +91,12 @@ export const INITIAL_USER_PROFILE: UserProfile = {
     {
       id: "BK-7701",
       type: "Test Drive",
-      vehicleName: "Aurex Apex GT",
-      dealerLocation: "Aurex Beverly Hills Flagship",
+      vehicleName: "Aqenix Apex GT",
+      dealerLocation: "Aqenix Beverly Hills Flagship",
       dealerAddress: "9600 Wilshire Blvd, Beverly Hills, CA 90212",
       date: "2026-08-10",
       timeSlot: "14:30 PST",
-      qrCodeData: "AURX-TD-BK-7701-VIP",
+      qrCodeData: "AQNX-TD-BK-7701-VIP",
       status: "Confirmed",
     },
   ],
@@ -106,7 +106,7 @@ export const INITIAL_USER_PROFILE: UserProfile = {
       date: "2026-04-12",
       serviceType: "Annual 12,000 Mile Track Service & Telematics Inspection",
       mileage: 8400,
-      dealerLocation: "Aurex Beverly Hills",
+      dealerLocation: "Aqenix Beverly Hills",
       cost: 0,
       status: "Completed",
     },
@@ -114,9 +114,9 @@ export const INITIAL_USER_PROFILE: UserProfile = {
   insurancePolicies: [
     {
       id: "INS-9921",
-      provider: "Aurex Private Shield Insurance",
-      policyNumber: "POL-AURX-00998",
-      vehicleName: "Aurex Apex GT",
+      provider: "Aqenix Private Shield Insurance",
+      policyNumber: "POL-AQNX-00998",
+      vehicleName: "Aqenix Apex GT",
       annualPremium: 14500,
       coverageType: "Comprehensive Track & Global Transport Cover",
       expiryDate: "2027-08-01",
@@ -125,8 +125,8 @@ export const INITIAL_USER_PROFILE: UserProfile = {
   priceAlerts: [
     {
       id: "ALERT-101",
-      vehicleId: "aurex-apex-gt",
-      vehicleName: "Aurex Apex GT",
+      vehicleId: "aqenix-apex-gt",
+      vehicleName: "Aqenix Apex GT",
       targetPrice: 3400000,
       currentPrice: 3500000,
       subscribedAt: "2026-08-02",
@@ -138,7 +138,7 @@ export const INITIAL_USER_PROFILE: UserProfile = {
   activeSessions: [
     {
       id: "SES-1",
-      deviceName: "iPhone 16 Pro Max (Aurex App)",
+      deviceName: "iPhone 16 Pro Max (Aqenix App)",
       location: "Beverly Hills, USA",
       lastActive: "Just now",
       isCurrent: true,
@@ -161,7 +161,7 @@ export const INITIAL_USER_PROFILE: UserProfile = {
 export const STORE_ITEMS: StoreItem[] = [
   {
     id: "STR-01",
-    title: "Aurex Carbon Fiber Key Fob Housing",
+    title: "Aqenix Carbon Fiber Key Fob Housing",
     category: "Accessory",
     price: 1850,
     image: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=600&q=80",
@@ -171,7 +171,7 @@ export const STORE_ITEMS: StoreItem[] = [
   },
   {
     id: "STR-02",
-    title: "Aurex Apex Titanium Tourbillon Chronograph",
+    title: "Aqenix Apex Titanium Tourbillon Chronograph",
     category: "Watch & Chrono",
     price: 38500,
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80",
@@ -185,13 +185,13 @@ export const STORE_ITEMS: StoreItem[] = [
     category: "Merchandise",
     price: 9800,
     image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80",
-    description: "Hand-stitched Tuscan leather luggage custom tailored to fit the exact frunk dimensions of Aurex Apex GT.",
+    description: "Hand-stitched Tuscan leather luggage custom tailored to fit the exact frunk dimensions of Aqenix Apex GT.",
     rating: 4.95,
     inStock: true,
   },
   {
     id: "STR-04",
-    title: "Aurex Wallbox Ultra-Fast 22kW Home Charger",
+    title: "Aqenix Wallbox Ultra-Fast 22kW Home Charger",
     category: "Home Charger",
     price: 3200,
     image: "https://images.unsplash.com/photo-1558441719-67450807e98a?auto=format&fit=crop&w=600&q=80",

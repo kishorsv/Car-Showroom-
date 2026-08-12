@@ -17,7 +17,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ userProfile }) => {
       author: "Julian Thorne",
       authorAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
       authorBadge: "Apex Track Club Member",
-      title: "Completed Nürburgring Nordschleife Hot Lap in Aurex Apex GT",
+      title: "Completed Nürburgring Nordschleife Hot Lap in Aqenix Apex GT",
       content: "The active aerodynamic torque vectoring held unbelievable line precision through Pflanzgarten. Clocked 6:28.4 on street tires!",
       imageUrl: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1200&q=80",
       likes: 142,
@@ -30,7 +30,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ userProfile }) => {
       author: "Elena Rostova",
       authorAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
       authorBadge: "EV Pioneer",
-      title: "Cross-Alpine Coast Tour with Aurex Stellar EV",
+      title: "Cross-Alpine Coast Tour with Aqenix Stellar EV",
       content: "Covered 720 kilometers on a single charge through Stelvio Pass. The ultra-quiet cabin acoustics rendered the mountain scenery breathtaking.",
       imageUrl: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80",
       likes: 98,
@@ -144,7 +144,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ userProfile }) => {
           {/* Community Clubs Header */}
           <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-              <h2 className="text-2xl font-black text-white uppercase tracking-wider">Aurex Owners Community</h2>
+              <h2 className="text-2xl font-black text-white uppercase tracking-wider">Aqenix Owners Community</h2>
               <p className="text-xs text-white/60 mt-1">Connect with hypercar collectors, track drivers, and luxury EV enthusiasts worldwide.</p>
             </div>
 

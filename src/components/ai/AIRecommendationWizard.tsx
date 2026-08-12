@@ -50,7 +50,7 @@ export const AIRecommendationWizard: React.FC<AIRecommendationWizardProps> = ({
     <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 md:p-8 shadow-xl max-w-4xl mx-auto space-y-8 animate-fade-in">
       <div className="text-center space-y-2">
         <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">AI Lifestyle Consultant</span>
-        <h2 className="text-3xl font-black text-white tracking-tight">Find Your Perfect Aurex Match</h2>
+        <h2 className="text-3xl font-black text-white tracking-tight">Find Your Perfect Aqenix Match</h2>
         <p className="text-xs text-white/60 max-w-xl mx-auto">
           Our AI recommendation engine analyzes your daily commuting distances, family requirements, driving dynamics, and charging setup to recommend the ideal luxury vehicle.
         </p>

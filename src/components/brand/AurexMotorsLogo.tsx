@@ -95,7 +95,7 @@ export const AurexMotorsLogo: React.FC<AurexMotorsLogoProps> = ({
         <div>
           <div className="flex items-center space-x-2">
             <span className={`${dimensions.text} font-black tracking-[0.18em] text-white uppercase leading-none font-sans flex items-center`}>
-              AUREX<span className="text-cyan-400 font-light ml-1.5">MOTORS</span>
+              AQENIX<span className="text-cyan-400 font-light ml-1.5">MOTORS</span>
             </span>
 
             {/* AI Badge Pill */}

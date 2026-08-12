@@ -152,7 +152,7 @@ export const FutureRoadmap: React.FC = () => {
       title: "Peer-to-Peer EV Charging Network Sharing",
       category: "EV & Battery",
       targetQuarter: "2027 Q1",
-      description: "Allows BMW EV owners to share private home wallboxes with verified community members via automated Aurex Credits billing.",
+      description: "Allows BMW EV owners to share private home wallboxes with verified community members via automated Aqenix Credits billing.",
       votes: 215,
       userVoted: false,
       status: "Planned",

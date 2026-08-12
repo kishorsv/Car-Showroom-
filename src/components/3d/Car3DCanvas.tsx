@@ -155,7 +155,7 @@ export const Car3DCanvas: React.FC<Car3DCanvasProps> = ({
 
     // 5. Construct Procedural 3D Luxury Hypercar
     const carGroup = new THREE.Group();
-    carGroup.name = "AurexHypercar";
+    carGroup.name = "AqenixHypercar";
 
     // Car Body Base
     const bodyLength = 4.4;

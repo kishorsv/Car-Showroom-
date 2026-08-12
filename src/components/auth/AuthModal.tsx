@@ -51,7 +51,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, user, onL
       setFaceScanSuccess(true);
       setFaceScanning(false);
       setTimeout(() => {
-        onLoginSuccess({ name: "Alexander Vance", membershipLevel: "Aurex Black Diamond" });
+        onLoginSuccess({ name: "Alexander Vance", membershipLevel: "Aqenix Black Diamond" });
         onClose();
       }, 1200);
     }, 2800);
@@ -74,7 +74,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, user, onL
         <div className="text-center mb-6">
           <div className="inline-flex items-center space-x-2 text-rose-500 font-extrabold tracking-widest text-lg uppercase mb-1">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
-            <span>AUREX MOTORS AI</span>
+            <span>AQENIX MOTORS AI</span>
           </div>
           <p className="text-xs text-slate-400">Authenticating Luxury Executive Portal</p>
         </div>
@@ -152,7 +152,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, user, onL
             className="space-y-4 animate-fade-in"
           >
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Aurex Executive ID / Email</label>
+              <label className="block text-xs font-semibold text-slate-300 mb-1">Aqenix Executive ID / Email</label>
               <input
                 type="email"
                 value={email}
@@ -245,7 +245,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, user, onL
 
             <button
               onClick={() => {
-                onLoginSuccess({ name: "Alexander Vance", membershipLevel: "Aurex Black Diamond" });
+                onLoginSuccess({ name: "Alexander Vance", membershipLevel: "Aqenix Black Diamond" });
                 onClose();
               }}
               className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition shadow-lg shadow-emerald-900/30"

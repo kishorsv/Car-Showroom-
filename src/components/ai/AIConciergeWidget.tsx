@@ -20,7 +20,7 @@ export const AIConciergeWidget: React.FC<AIConciergeWidgetProps> = ({
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Greetings. I am Aurex AI Concierge, your 24/7 personal luxury automotive advisor. How may I assist your journey today?",
+      content: "Greetings. I am Aqenix AI Concierge, your 24/7 personal luxury automotive advisor. How may I assist your journey today?",
       time: "Just now",
     },
   ]);
@@ -71,7 +71,7 @@ export const AIConciergeWidget: React.FC<AIConciergeWidgetProps> = ({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: [...messages, userMsg],
-          currentVehicle: currentVehicle ? currentVehicle.name : "Aurex Motors Flagships",
+          currentVehicle: currentVehicle ? currentVehicle.name : "Aqenix Motors Flagships",
         }),
       });
 
@@ -142,7 +142,7 @@ export const AIConciergeWidget: React.FC<AIConciergeWidgetProps> = ({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
             </svg>
           </div>
-          <span className="text-xs font-black uppercase tracking-wider">AUREX AI CONCIERGE</span>
+          <span className="text-xs font-black uppercase tracking-wider">AQENIX AI CONCIERGE</span>
         </button>
       )}
 
@@ -156,7 +156,7 @@ export const AIConciergeWidget: React.FC<AIConciergeWidgetProps> = ({
                 AI
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Aurex AI Concierge</h4>
+                <h4 className="text-sm font-bold text-white">Aqenix AI Concierge</h4>
                 <p className="text-[10px] text-cyan-300 font-mono">● 24/7 Active Assistant</p>
               </div>
             </div>
