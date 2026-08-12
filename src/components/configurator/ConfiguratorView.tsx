@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { VehicleModel, ConfiguratorState, SavedBuild } from "../../types";
 import { Car3DCanvas } from "../3d/Car3DCanvas";
 import { D3BuildPerformanceRadar } from "./D3BuildPerformanceRadar";
+import { ConfiguratorEngineSoundPanel } from "./ConfiguratorEngineSoundPanel";
 import { trigger3DHoverHaptic, trigger3DSelectHaptic, triggerHaptic } from "../../utils/haptics";
 
 interface ConfiguratorViewProps {
@@ -282,6 +283,9 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
 
           {/* Real-time D3 Build Performance Radar Chart */}
           <D3BuildPerformanceRadar vehicle={vehicle} config={config} />
+
+          {/* High-Fidelity BMW Engine Auditory Experience Panel */}
+          <ConfiguratorEngineSoundPanel vehicle={vehicle} config={config} />
         </div>
 
         {/* Right Column: Customization Controls Panel */}
